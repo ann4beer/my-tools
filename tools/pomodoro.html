@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>紙感專注</title>
+<style>
+*{box-sizing:border-box;user-select:none}
+body{font-family:-apple-system,"Segoe UI","Noto Sans TC",sans-serif;background:#eceae4;color:#232528;margin:0;display:flex;justify-content:center}
+.page{width:100%;max-width:440px;min-height:100vh;background:#faf9f6;padding:16px 18px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:10px;border-bottom:1px solid #dedad2}
+.tabs{display:flex;gap:10px}
+.tab{border:0;background:none;color:#858990;font-weight:700;cursor:pointer;padding:4px 2px;font-size:.86rem}
+.tab.active{color:#232528;border-bottom:2px solid #5c6168}
+.sw{display:inline-flex;border:1px solid #cfd2d7;border-radius:99px;overflow:hidden}
+.sw button{border:0;background:#f2f1ed;color:#666b73;font-size:.72rem;font-weight:700;padding:5px 9px;cursor:pointer}
+.sw button.active{background:#4a4e54;color:#fff}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.82rem}
+.panel{display:none;flex:1;flex-direction:column;justify-content:space-between;gap:12px}
+.panel.active{display:flex}
+.banner{text-align:center;font-size:.76rem;font-weight:700;padding:6px;border-radius:7px;background:#efede8;color:#4a4e54}
+.banner.run{background:#43474d;color:#fff}
+.stage{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.dial{position:relative;width:196px;height:196px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:4px auto}
+.ring-svg{position:absolute;inset:0;width:100%;height:100%}
+.leaf-svg{position:relative;z-index:1;width:64px;height:64px;flex-shrink:0}
+.big{font-size:2rem;font-weight:800;margin-top:8px;text-align:center;width:100%}
+.sub{font-size:.74rem;color:#72767e;margin-top:4px;text-align:center;width:100%}
+.row{display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px;width:100%}
+.btn{border:1px solid #c8ccd2;background:#fff;color:#3a3d42;border-radius:10px;min-height:36px;padding:6px 11px;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.btn.active{background:#43474d;color:#fff;border-color:#43474d}
+.num{width:62px;min-height:36px;border:1.5px solid #b5bac2;border-radius:10px;padding:4px 6px;text-align:center;font-size:.9rem;font-weight:800;background:#fff;color:#232528;-moz-appearance:textfield}
+.num::-webkit-outer-spin-button,.num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.bottom-group{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.go{width:100%;max-width:250px;min-height:42px;border:0;background:#43474d;color:#fff;border-radius:99px;padding:11px 16px;font-weight:800;font-size:.92rem;cursor:pointer}
+.links{display:flex;justify-content:center;gap:18px;width:100%}
+.links button{border:0;background:none;color:#646870;font-size:.78rem;text-decoration:underline;cursor:pointer;padding:4px 6px}
+.add{display:flex;gap:6px;margin-bottom:8px;width:100%}
+.add input{flex:1;min-width:0;min-height:36px;border:1px solid #dcd9d0;border-radius:8px;padding:7px 9px;font-size:.84rem;background:#fff}
+.ul{list-style:none;margin:0;padding:0;flex:1;overflow-y:auto}
+.li{border-bottom:1px solid #ece9e2;padding:9px 2px;display:flex;flex-direction:column;gap:6px}
+.li-top{display:flex;align-items:center;gap:6px;width:100%}
+.li-txt{flex:1;min-width:0;font-weight:700;font-size:.86rem;cursor:pointer;word-break:break-word}
+.done .li-txt{text-decoration:line-through;color:#93979e}
+.swbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f2f0ea;border:1px solid #e0ddd5;padding:6px 9px;border-radius:8px;font-size:.76rem}
+.swtime{font-weight:800;color:#2c2f33;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.box{background:#fff;border:1px solid #dedad2;border-radius:10px;padding:10px;margin-bottom:10px}
+.b-t{font-size:.78rem;font-weight:800;margin-bottom:6px;display:flex;justify-content:space-between}
+.bar-r{display:flex;align-items:center;gap:6px;font-size:.72rem;margin-bottom:5px}
+.bar-track{flex:1;height:8px;background:#efede8;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:#666b73}
+</style>
+</head>
+<body>
+<div class="page">
+  <div>
+    <div class="top">
+      <span id="clk">--:--</span>
+      <div class="tabs">
+        <button class="tab active" id="tF" onclick="go('focus')">專注</button>
+        <button class="tab" id="tT" onclick="go('tasks')">待辦</button>
+        <button class="tab" id="tH" onclick="go('hist')">紀錄</button>
+      </div>
+      <div class="sw">
+        <button class="active" id="mMin" onclick="setSec(false)">省電分</button>
+        <button id="mSec" onclick="setSec(true)">顯示秒</button>
+      </div>
+    </div>
+    <div class="sum">
+      <span>今日已專注</span>
+      <span><strong id="tdMin">0 分鐘</strong> <small id="cmp">持平</small></span>
+    </div>
+  </div>
+
+  <div class="panel active" id="pFocus">
+    <div>
+      <div class="banner" id="ban">準備就緒</div>
+      <div class="stage">
+        <div class="dial" onclick="toggleRun()">
+          <svg class="ring-svg" id="ring" viewBox="0 0 200 200"></svg>
+          <svg class="leaf-svg" viewBox="0 0 80 80">
+            <defs><clipPath id="lc"><path d="M22 60C22 34 40 16 62 16C62 38 44 60 22 60Z"/></clipPath></defs>
+            <path d="M22 60C22 34 40 16 62 16C62 38 44 60 22 60Z" fill="#f5f4f0"/>
+            <g clip-path="url(#lc)">
+              <rect id="wf" x="18" y="62" width="48" height="0" fill="#9ea4ae"/>
+              <line id="wl" x1="18" y1="62" x2="66" y2="62" stroke="#4f545c" stroke-width="1.6"/>
+            </g>
+            <path d="M22 60C22 34 40 16 62 16C62 38 44 60 22 60Z" fill="none" stroke="#3a3d42" stroke-width="2"/>
+            <path d="M16 66L50 32" fill="none" stroke="#3a3d42" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="big" id="big">剩餘 25 分鐘</div>
+        <div class="sub" id="sub">水位隨進度上升｜省電分每分更新數字</div>
+        <div class="row">
+          <button class="btn" onclick="adj(-5)">-5分</button>
+          <button class="btn" onclick="adj(-1)">-1分</button>
+          <input type="number" class="num" id="cMin" min="1" max="180" value="25" onchange="setM(this.value)"/>
+          <button class="btn" onclick="adj(1)">+1分</button>
+          <button class="btn" onclick="adj(5)">+5分</button>
+        </div>
+        <div class="row">
+          <button class="btn" data-m="15" onclick="setM(15)">15分</button>
+          <button class="btn active" data-m="25" onclick="setM(25)">25分</button>
+          <button class="btn" data-m="45" onclick="setM(45)">45分</button>
+          <button class="btn" data-m="60" onclick="setM(60)">60分</button>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-group">
+      <button class="go" id="goBtn" onclick="toggleRun()">開始專注</button>
+      <div class="links">
+        <button onclick="rst()">重設</button>
+        <button onclick="doneEarly()">提前計入</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="pTasks">
+    <div style="flex:1;display:flex;flex-direction:column">
+      <div class="row" style="justify-content:flex-start;margin:0 0 8px">
+        <button class="btn" onclick="qAdd('閱讀書籍')">+閱讀</button>
+        <button class="btn" onclick="qAdd('公文處理')">+公文</button>
+        <button class="btn" onclick="qAdd('筆記整理')">+筆記</button>
+      </div>
+      <form class="add" onsubmit="event.preventDefault();addT()">
+        <input id="tIn" placeholder="新增待辦（每項皆有獨立正計時碼表）"/>
+        <button class="btn active" type="submit">加入</button>
+      </form>
+      <ul class="ul" id="ul"></ul>
+    </div>
+  </div>
+
+  <div class="panel" id="pHist">
+    <div style="flex:1;overflow-y:auto">
+      <div class="grid2" id="g2"></div>
+      <div class="box">
+        <div class="b-t"><span>近 30 天長期趨勢</span><span id="tLbl"></span></div>
+        <svg id="trSvg" viewBox="0 0 340 88" style="width:100%;height:88px"></svg>
+      </div>
+      <div class="box">
+        <div class="b-t"><span>近 7 天每日變化</span></div>
+        <div id="bars"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let tm=25,rem=1500,run=false,secM=false,iv=null,tasks=JSON.parse(localStorage.getItem("pf_t")||"[]"),swIdx=null,swIv=null,edIdx=null;
+const ds=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;};
+const hist=()=>JSON.parse(localStorage.getItem("pf_h")||"{}");
+const addH=m=>{if(m<=0)return;const k=ds(0),h=hist();h[k]={mins:(h[k]?.mins||0)+m};localStorage.setItem("pf_h",JSON.stringify(h));rStat();rHist();};
+const clk=()=>{const d=new Date();document.getElementById("clk").textContent=`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;};
+setInterval(clk,15000);clk();
+function rStat(){const a=hist()[ds(0)]?.mins||0,b=hist()[ds(-1)]?.mins||0;document.getElementById("tdMin").textContent=a+" 分鐘";document.getElementById("cmp").textContent=a-b>0?`+${a-b}分`:a-b<0?`${a-b}分`:"持平";}
+function go(t){["focus","tasks","hist"].forEach((k,i)=>{document.querySelectorAll(".tab")[i].classList.toggle("active",k===t);document.getElementById("p"+k[0].toUpperCase()+k.slice(1)).classList.toggle("active",k===t);});if(t==="hist")rHist();}
+function setSec(s){secM=s;document.getElementById("mMin").classList.toggle("active",!s);document.getElementById("mSec").classList.toggle("active",s);rUI(true);}
+function setM(m){if(run)return;tm=Math.max(1,Math.min(180,+m||25));rem=tm*60;document.getElementById("cMin").value=tm;document.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("active",+b.dataset.m===tm));rUI(true);}
+function adj(d){if(!run)setM(tm+d);}
+function draw(){const tot=Math.max(1,tm*60),cl=Math.max(0,Math.min(tot,rem)),p=(tot-cl)/tot,rr=cl/tot,y=62-46*p;document.getElementById("wf").setAttribute("y",y.toFixed(1));document.getElementById("wf").setAttribute("height",(62-y).toFixed(1));document.getElementById("wl").setAttribute("y1",y.toFixed(1));document.getElementById("wl").setAttribute("y2",y.toFixed(1));const c=2*Math.PI*84;let tk="";for(let i=0;i<12;i++){const a=(i*30-90)*Math.PI/180;tk+=`<line x1="${(100+70*Math.cos(a)).toFixed(1)}" y1="${(100+70*Math.sin(a)).toFixed(1)}" x2="${(100+76*Math.cos(a)).toFixed(1)}" y2="${(100+76*Math.sin(a)).toFixed(1)}" stroke="#8d9199" stroke-width="${i%3===0?2:1}"/>`;}document.getElementById("ring").innerHTML=`<circle cx="100" cy="100" r="84" fill="none" stroke="#e5e2da" stroke-width="6"/><circle cx="100" cy="100" r="84" fill="none" stroke="#5c6168" stroke-width="6" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-rr)).toFixed(1)}" stroke-linecap="round" transform="rotate(-90 100 100)"/>${tk}`;}
+function rUI(txt=true){if(txt){const m=Math.ceil(rem/60),mm=String(Math.floor(rem/60)).padStart(2,"0"),ss=String(rem%60).padStart(2,"0");document.getElementById("big").textContent=rem<=0?"完成":secM?`${mm} : ${ss}`:`剩餘 ${m} 分鐘`;const ban=document.getElementById("ban"),gb=document.getElementById("goBtn");ban.textContent=run?"番茄鐘進行中":rem<=0?"已完成":rem<tm*60&&rem>0?"已暫停":"準備就緒";ban.className="banner"+(run?" run":"");gb.textContent=run?"暫停專注":rem<tm*60&&rem>0?"繼續專注":"開始專注";}draw();}
+function toggleRun(){if(run){run=false;clearInterval(iv);rUI(true);return;}if(rem<=0)rem=tm*60;run=true;rUI(true);let lm=Math.ceil(rem/60);iv=setInterval(()=>{rem--;const cm=Math.ceil(rem/60);if(rem<=0){clearInterval(iv);run=false;rem=0;addH(tm);rUI(true);document.getElementById("sub").textContent=`已完成 ${tm} 分鐘並計入今日累計`;return;}if(secM||cm!==lm){lm=cm;rUI(true);}else rUI(false);},1000);}
+function rst(){run=false;clearInterval(iv);rem=tm*60;rUI(true);document.getElementById("sub").textContent="水位隨進度上升｜省電分每分更新數字";}
+function doneEarly(){const e=tm*60-rem;if(e<30){document.getElementById("sub").textContent="至少滿 1 分鐘才計入";return;}run=false;clearInterval(iv);addH(Math.max(1,Math.round(e/60)));rem=tm*60;rUI(true);document.getElementById("sub").textContent="已提前計入今日累計";}
+const saveT=()=>{localStorage.setItem("pf_t",JSON.stringify(tasks));rT();};
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+function qAdd(x){tasks.unshift({x,s:0,d:false});saveT();}
+function addT(){const i=document.getElementById("tIn"),v=i.value.trim();if(!v)return;tasks.unshift({x:v,s:0,d:false});i.value="";saveT();}
+function togD(i){tasks[i].d=!tasks[i].d;saveT();}
+function togSw(i){if(swIdx===i){clearInterval(swIv);swIdx=null;saveT();return;}if(swIv)clearInterval(swIv);swIdx=i;rT();swIv=setInterval(()=>{if(swIdx===null||!tasks[swIdx])return;tasks[swIdx].s++;localStorage.setItem("pf_t",JSON.stringify(tasks));const el=document.getElementById("sw_"+swIdx);if(el)el.textContent="獨立碼表 "+fmt(tasks[swIdx].s);},1000);}
+function rstSw(i){if(swIdx===i){clearInterval(swIv);swIdx=null;}tasks[i].s=0;saveT();}
+function delT(i){if(swIdx===i){clearInterval(swIv);swIdx=null;}else if(swIdx!==null&&swIdx>i){swIdx--;}tasks.splice(i,1);saveT();}
+function saveEd(i){const v=document.getElementById("e_"+i).value.trim();if(v)tasks[i].x=v;edIdx=null;saveT();}
+function rT(){
+  const ul=document.getElementById("ul");
+  if(!tasks.length){ul.innerHTML='<li style="color:#8d9199;font-size:.8rem;text-align:center;padding:16px">尚無待辦，點上方「+閱讀」或輸入新增即可啟用獨立碼表</li>';return;}
+  ul.innerHTML=tasks.map((t,i)=>{
+    const safeVal=(t.x||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+    return `<li class="li ${t.d?"done":""}"><div class="li-top"><input type="checkbox" ${t.d?"checked":""} onchange="togD(${i})"/>${edIdx===i?`<input id="e_${i}" value="${safeVal}" style="flex:1"/><button class="btn" onclick="saveEd(${i})">存</button>`:`<span class="li-txt" onclick="togD(${i})">${t.x}</span><button class="btn" onclick="edIdx=${i};rT()">編</button><button class="btn" onclick="delT(${i})">刪</button>`}</div><div class="swbar"><span class="swtime" id="sw_${i}">獨立碼表 ${fmt(t.s||0)}</span><span><button class="btn ${swIdx===i?"active":""}" onclick="togSw(${i})">${swIdx===i?"暫停":"開始"}</button> <button class="btn" onclick="rstSw(${i})">歸零</button></span></div></li>`;
+  }).join("");
+}
+function rHist(){let l7=0,p7=0,l30=0,a30=[],a7=[];for(let i=29;i>=0;i--){const k=ds(-i),m=hist()[k]?.mins||0;l30+=m;a30.push(m);if(i<7){l7+=m;a7.push({l:k.slice(5),m});}else if(i<14)p7+=m;}document.getElementById("g2").innerHTML=`<div class="box" style="margin:0"><small>近7天/前7天</small><div style="font-weight:800">${l7} 分</div><small>${l7-p7>=0?"+"+(l7-p7):l7-p7} 分</small></div><div class="box" style="margin:0"><small>近30天/日均</small><div style="font-weight:800">${l30} 分</div><small>均 ${Math.round(l30/30)} 分</small></div>`;const mx=Math.max(30,...a30),pts=a30.map((v,i)=>`${(10+i*(320/29)).toFixed(1)},${(76-(v/mx)*64).toFixed(1)}`).join(" "),sm=a30.map((v,i)=>{const sl=a30.slice(Math.max(0,i-2),Math.min(30,i+3)),av=sl.reduce((x,y)=>x+y,0)/sl.length;return `${(10+i*(320/29)).toFixed(1)},${(76-(av/mx)*64).toFixed(1)}`;}).join(" "),fA=a30.slice(0,10).reduce((x,y)=>x+y,0)/10,la=a30.slice(20).reduce((x,y)=>x+y,0)/10;document.getElementById("tLbl").textContent=la>fA+2?"上升趨勢":la<fA-2?"略降趨勢":"穩定趨勢";document.getElementById("trSvg").innerHTML=`<line x1="10" y1="76" x2="330" y2="76" stroke="#dcd9d0"/><polyline fill="none" stroke="#b5b9c0" stroke-width="1.2" points="${pts}"/><polyline fill="none" stroke="#3a3d42" stroke-width="2.2" points="${sm}"/>`;const mx7=Math.max(20,...a7.map(x=>x.m));document.getElementById("bars").innerHTML=a7.map(x=>`<div class="bar-r"><span style="width:42px">${x.l}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,Math.round(x.m/mx7*100))}%"></div></div><span style="width:44px;text-align:right">${x.m}分</span></div>`).join("");}
+rStat();rUI(true);rT();rHist();
+</script>
+</body>
+</html>
