@@ -1,0 +1,448 @@
+/* 全站視覺變數區：直接在 VS Code 調整色碼、底色與圓角 */
+:root {
+  --bg-page: #f6f7f9;       /* 頁面底色 */
+  --bg-card: #ffffff;       /* 卡片底色 */
+  --text-main: #1f2937;     /* 主要文字色 */
+  --border-subtle: #e5e7eb; /* 邊框線色 */
+  --accent: #2563eb;        /* 主色調 */
+  --radius-card: 12px;      /* 卡片圓角 */
+}
+
+[data-theme='dark'] {
+  --bg-page: #111827;
+  --bg-card: #1f2937;
+  --text-main: #f3f4f6;
+  --border-subtle: #374151;
+  --accent: #60a5fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.site-header {
+  padding: 16px 24px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+#app {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* 頂部工具列與夜間模式按鈕 */
+.top-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.theme-toggle-btn {
+  font-size: 0.9rem;
+}
+
+/* 卡片與番茄鐘模組樣式 */
+.tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 24px;
+}
+
+.pomo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.pomo-badge {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pomo-time {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 8px 0 20px;
+}
+
+.pomo-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.btn-secondary {
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+.btn-secondary.is-active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+/* 雙地天氣與一週天氣模組樣式 */
+.weather-module {
+  margin-top: 20px;
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.weather-header h2,
+.weather-weekly h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.weather-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.weather-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.weather-city-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+}
+
+.weather-city-card.is-selected {
+  border-color: var(--accent);
+}
+
+.weather-city-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.weather-temp {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 8px 0 4px;
+}
+
+.weather-meta,
+.weather-status {
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+[data-theme='dark'] .weather-meta,
+[data-theme='dark'] .weather-status {
+  color: #9ca3af;
+}
+
+.weather-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.weather-table th,
+.weather-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+/* HTML 片段預覽器模組樣式 */
+.preview-module {
+  margin-top: 20px;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.preview-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.preview-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.preview-textarea,
+.preview-frame {
+  width: 100%;
+  min-height: 260px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.preview-textarea {
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  background: var(--bg-page);
+  color: var(--text-main);
+  resize: vertical;
+}
+
+.preview-frame {
+  background: #ffffff;
+}/* 潮汐查詢模組樣式 */
+.tide-module {
+  margin-top: 20px;
+}
+
+.tide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.tide-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.tide-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+[data-theme='dark'] .tide-note {
+  color: #9ca3af;
+}
+
+.tide-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tide-summary {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+
+.tide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tide-table th,
+.tide-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+}/* Kindle 價格追蹤與閱讀器收藏模組樣式 */
+.ereader-module {
+  margin-top: 20px;
+}
+
+.ereader-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ereader-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.ereader-note,
+.ereader-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+[data-theme='dark'] .ereader-note,
+[data-theme='dark'] .ereader-sub {
+  color: #9ca3af;
+}
+
+.ereader-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.ereader-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ereader-form input,
+.ereader-form select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.ereader-summary {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ereader-table-wrap {
+  overflow-x: auto;
+}
+
+.ereader-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.ereader-table th,
+.ereader-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.ereader-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.ereader-badge.is-hit {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.ereader-badge.is-wait {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+[data-theme='dark'] .ereader-badge.is-hit {
+  background: #14532d;
+  color: #bbf7d0;
+  border-color: #166534;
+}
+
+[data-theme='dark'] .ereader-badge.is-wait {
+  background: #78350f;
+  color: #fde68a;
+  border-color: #92400e;
+}
+
+.ereader-row-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 0.82rem;
+}
+
+.ereader-link {
+  color: var(--accent);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.ereader-link:hover {
+  text-decoration: underline;
+}/* 已入手標籤顏色（若高於目標價但已購入） */
+.ereader-badge.is-bought {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+
+[data-theme='dark'] .ereader-badge.is-bought {
+  background: #1e3a8a;
+  color: #bfdbfe;
+  border-color: #1d4ed8;
+}/* 型號提示列與已入手徽章 */
+.ereader-hint {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
