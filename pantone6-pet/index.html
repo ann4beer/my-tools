@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>鹿角蕨寶寶</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:12px;background:#f7f5ee;color:#1f2b1e;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;display:flex;justify-content:center}
+.card{width:100%;max-width:420px;background:#fff;border:3px solid #2d4c2b;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #5d7d59;padding-bottom:8px;font-weight:700}
+.tag{font-size:13px;background:#e1eedd;border:2px solid #2d4c2b;border-radius:12px;padding:2px 10px}
+.box{background:#fdfcf7;border:2px solid #8ea88b;border-radius:14px;height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.box img{max-width:96%;max-height:96%;object-fit:contain}
+.msg{background:#eef6eb;border:2px solid #2d4c2b;border-radius:12px;padding:10px;font-size:15px;min-height:48px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px;font-weight:700}
+.stats div{border:2px solid #2d4c2b;border-radius:10px;padding:6px;background:#fafafa}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font-size:17px;font-weight:700;padding:12px 8px;border:3px solid #1f2b1e;border-radius:14px;background:#d8ead3;color:#152114;cursor:pointer}
+button:active{background:#2d4c2b;color:#fff}
+.wide{grid-column:span 2;background:#f2f5f0}
+.reset-row{display:flex;justify-content:flex-end}
+.reset{font-size:13px;padding:6px 12px;border-width:2px;border-color:#5d7d59;background:#fff;color:#3d563a;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head"><span>🌿 鹿角蕨寶寶</span><span class="tag" id="tag">精神飽滿</span></div>
+  <div class="box">
+    <img src="pet-idle.jpeg" alt="鹿角蕨寶寶" onerror="this.style.display='none';fb.style.display='block'">
+    <div id="fb" style="display:none;text-align:center;font-size:14px">請放 <b>pet-idle.png</b> 到同資料夾</div>
+  </div>
+  <div class="msg" id="msg">早安！今天肩膀上的空鳳也很乖喔。</div>
+  <div class="stats">
+    <div>💧 水分<br><span id="w">80</span>%</div>
+    <div>☀️ 活力<br><span id="e">85</span>%</div>
+    <div>💚 心情<br><span id="h">90</span>%</div>
+  </div>
+  <div class="grid">
+    <button type="button" onclick="act('w')">💦 噴水霧</button>
+    <button type="button" onclick="act('p')">🤲 摸摸孢子葉</button>
+    <button type="button" onclick="act('s')">☀️ 曬散射光</button>
+    <button type="button" onclick="act('r')">🌙 休息一下</button>
+    <button type="button" class="wide" onclick="act('t')">💬 跟寶寶聊一句</button>
+  </div>
+  <div class="reset-row"><button type="button" class="reset" onclick="resetPet()">↺ 重置數值</button></div>
+</div>
+<script>
+const KEY="mytools:pantone6-pet:state:v1",DEF={w:80,e:85,h:90,tag:"精神飽滿"};
+const LINES=["松蘿邊會隨風搖喔！","記得幫自己也補水～","空鳳說想曬散射光。","電子紙看久不累。"];
+const clamp=n=>Math.max(0,Math.min(100,Math.round(Number(n)||0)));
+let s=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return d?{w:clamp(d.w??DEF.w),e:clamp(d.e??DEF.e),h:clamp(d.h??DEF.h),tag:String(d.tag||DEF.tag).slice(0,12)}:{...DEF}}catch{return{...DEF}}})();
+function draw(text){w.textContent=s.w;e.textContent=s.e;h.textContent=s.h;tag.textContent=s.tag;if(text)msg.textContent=text;try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}}
+function act(t){
+  if(t==="w"){s.w=clamp(s.w+15);s.h=clamp(s.h+5);s.tag="水潤開心";draw("噗滋～水霧好涼爽！");}
+  else if(t==="p"){s.h=clamp(s.h+12);s.tag="被疼愛中";draw("嘿嘿，摸鹿角會癢癢～");}
+  else if(t==="s"){s.e=clamp(s.e+15);s.w=clamp(s.w-5);s.tag="充電完成";draw("散射光暖洋洋的！");}
+  else if(t==="r"){s.e=clamp(s.e+10);s.h=clamp(s.h+5);s.tag="安靜休息";draw("呼～先眯一下。");}
+  else{s.tag="聊天中";draw(LINES[Math.random()*LINES.length|0]);}
+}
+function resetPet(){if(!confirm("要重置數值嗎？"))return;try{localStorage.removeItem(KEY)}catch{}s={...DEF};draw("數值已重置！");}
+draw();
+</script>
+</body>
+</html>
