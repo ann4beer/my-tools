@@ -1,65 +1,290 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>鹿角蕨寶寶</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:12px;background:#f7f5ee;color:#1f2b1e;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;display:flex;justify-content:center}
-.card{width:100%;max-width:420px;background:#fff;border:3px solid #2d4c2b;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #5d7d59;padding-bottom:8px;font-weight:700}
-.tag{font-size:13px;background:#e1eedd;border:2px solid #2d4c2b;border-radius:12px;padding:2px 10px}
-.box{background:#fdfcf7;border:2px solid #8ea88b;border-radius:14px;height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.box img{max-width:96%;max-height:96%;object-fit:contain}
-.msg{background:#eef6eb;border:2px solid #2d4c2b;border-radius:12px;padding:10px;font-size:15px;min-height:48px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px;font-weight:700}
-.stats div{border:2px solid #2d4c2b;border-radius:10px;padding:6px;background:#fafafa}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{font-size:17px;font-weight:700;padding:12px 8px;border:3px solid #1f2b1e;border-radius:14px;background:#d8ead3;color:#152114;cursor:pointer}
-button:active{background:#2d4c2b;color:#fff}
-.wide{grid-column:span 2;background:#f2f5f0}
-.reset-row{display:flex;justify-content:flex-end}
-.reset{font-size:13px;padding:6px 12px;border-width:2px;border-color:#5d7d59;background:#fff;color:#3d563a;border-radius:10px}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>鹿角蕨寶寶・仙劍存檔與關卡版</title>
+  <style>
+    :root{--bg:#f4f3ee;--card:#fff;--ink:#1f2924;--line:#2d4c2b;--accent:#eef6eb;--soft:#fdfcf7;}
+    *{box-sizing:border-box}
+    body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+    .card{max-width:460px;margin:0 auto;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:8px}
+    .pill{font-size:12px;padding:2px 8px;border:1.5px solid var(--line);border-radius:999px;background:var(--accent)}
+    .box{background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center;margin-bottom:8px}
+    .box img{max-width:100%;max-height:175px;object-fit:contain;display:block;margin:0 auto}
+    .msg{background:var(--accent);border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.45;margin-bottom:8px;min-height:46px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;text-align:center;font-size:13px}
+    .stats>div{border:1.5px solid var(--line);border-radius:8px;padding:6px 4px;background:#fff}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:8px}
+    button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 6px;font-size:14px;font-weight:600;cursor:pointer}
+    button:active{background:var(--accent)}
+    .wide{grid-column:span 2;background:var(--accent)}
+    .panel{border:1.5px dashed var(--line);border-radius:10px;padding:8px;margin-top:8px;background:var(--soft)}
+    .panel-title{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}
+    .tabs button{font-size:12px;padding:6px 4px}
+    .tabs button.active{background:var(--accent)}
+    .mem-grid,.light-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:250px;margin:0 auto}
+    .mem-grid button,.light-grid button{min-height:46px;font-size:16px}
+    .light-grid button.on{background:var(--accent);border-width:2px}
+    .rps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .klot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-width:260px;margin:0 auto}
+    .klot-grid button{min-height:46px;font-size:15px}
+    .klot-grid button.empty{background:var(--bg);border-style:dashed;color:transparent}
+    .slot{border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;margin-bottom:6px;font-size:12px}
+    .slot-top{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+    .slot-btns{display:flex;gap:4px;flex-wrap:wrap}
+    .slot-btns button{padding:4px 7px;font-size:12px}
+    .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;margin-top:6px}
+    .mini{font-size:12px;padding:5px 8px}
+    input[type="file"]{display:none}
+  </style>
 </head>
 <body>
 <div class="card">
-  <div class="head"><span>🌿 鹿角蕨寶寶</span><span class="tag" id="tag">精神飽滿</span></div>
-  <div class="box">
-    <img src="pet-idle.jpeg" alt="鹿角蕨寶寶" onerror="this.style.display='none';fb.style.display='block'">
-    <div id="fb" style="display:none;text-align:center;font-size:14px">請放 <b>pet-idle.png</b> 到同資料夾</div>
+  <div class="head">
+    <span>🌿 鹿角蕨寶寶</span>
+    <span class="pill" id="badge">Lv.1・過關 0/4</span>
   </div>
-  <div class="msg" id="msg">早安！今天肩膀上的空鳳也很乖喔。</div>
+
+  <div class="box">
+    <img id="petImg" src="pet-idle.jpeg" alt="鹿角蕨寶寶" onerror="this.style.display='none';fb.style.display='block'">
+    <div id="fb" style="display:none;padding:20px 8px;font-size:13px">找不到 pet-idle.jpeg</div>
+  </div>
+
+  <div class="msg" id="msg">第 2 關已換成「八卦翻燈」，第 4 關是「華容道」。</div>
+
   <div class="stats">
     <div>💧 水分<br><span id="w">80</span>%</div>
     <div>☀️ 活力<br><span id="e">85</span>%</div>
     <div>💚 心情<br><span id="h">90</span>%</div>
   </div>
+
   <div class="grid">
-    <button type="button" onclick="act('w')">💦 噴水霧</button>
-    <button type="button" onclick="act('p')">🤲 摸摸孢子葉</button>
+    <button type="button" onclick="act('w')">💧 噴水霧</button>
+    <button type="button" onclick="act('p')">🫧 摸摸孢子葉</button>
     <button type="button" onclick="act('s')">☀️ 曬散射光</button>
     <button type="button" onclick="act('r')">🌙 休息一下</button>
     <button type="button" class="wide" onclick="act('t')">💬 跟寶寶聊一句</button>
   </div>
-  <div class="reset-row"><button type="button" class="reset" onclick="resetPet()">↺ 重置數值</button></div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>⚔️ 關卡小遊戲</span>
+      <button type="button" class="mini" onclick="restartStage()">重開本關</button>
+    </div>
+    <div class="tabs">
+      <button type="button" id="tab1" onclick="setStage(1)">1.翻牌</button>
+      <button type="button" id="tab2" onclick="setStage(2)">2.翻燈</button>
+      <button type="button" id="tab3" onclick="setStage(3)">3.猜拳</button>
+      <button type="button" id="tab4" onclick="setStage(4)">4.華容道</button>
+    </div>
+    <div id="gameArea"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>💾 仙劍式存檔匣</span>
+      <span class="row" style="margin:0">
+        <button type="button" class="mini" onclick="exportSaves()">匯出</button>
+        <label class="mini" style="border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-weight:600">
+          匯入<input type="file" accept=".json" onchange="importSaves(event)">
+        </label>
+      </span>
+    </div>
+    <div id="slots"></div>
+    <div class="row">
+      <button type="button" class="mini" onclick="resetPet()">↺ 重置目前進度</button>
+    </div>
+  </div>
 </div>
+
 <script>
-const KEY="mytools:pantone6-pet:state:v1",DEF={w:80,e:85,h:90,tag:"精神飽滿"};
-const LINES=["松蘿邊會隨風搖喔！","記得幫自己也補水～","空鳳說想曬散射光。","電子紙看久不累。"];
-const clamp=n=>Math.max(0,Math.min(100,Math.round(Number(n)||0)));
-let s=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return d?{w:clamp(d.w??DEF.w),e:clamp(d.e??DEF.e),h:clamp(d.h??DEF.h),tag:String(d.tag||DEF.tag).slice(0,12)}:{...DEF}}catch{return{...DEF}}})();
-function draw(text){w.textContent=s.w;e.textContent=s.e;h.textContent=s.h;tag.textContent=s.tag;if(text)msg.textContent=text;try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}}
-function act(t){
-  if(t==="w"){s.w=clamp(s.w+15);s.h=clamp(s.h+5);s.tag="水潤開心";draw("噗滋～水霧好涼爽！");}
-  else if(t==="p"){s.h=clamp(s.h+12);s.tag="被疼愛中";draw("嘿嘿，摸鹿角會癢癢～");}
-  else if(t==="s"){s.e=clamp(s.e+15);s.w=clamp(s.w-5);s.tag="充電完成";draw("散射光暖洋洋的！");}
-  else if(t==="r"){s.e=clamp(s.e+10);s.h=clamp(s.h+5);s.tag="安靜休息";draw("呼～先眯一下。");}
-  else{s.tag="聊天中";draw(LINES[Math.random()*LINES.length|0]);}
+const AUTO_KEY = "mytools:pantone6-pet:auto:v4";
+const SLOT_KEY = "mytools:pantone6-pet:slots:v4";
+const LINES = ["松蘿邊會隨風搖喔！","八卦翻燈要算連鎖喔。","華容道慢慢推，電子紙不閃。","記得存檔再關機。"];
+const DECK = ["🗡️","🗡️","🌿","🌿","🏮","🏮"];
+const SOLVED_KLOT = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
+
+function nowStr(){ return new Date().toLocaleString("zh-TW",{hour12:false}); }
+function initMem(){
+  const a=[...DECK];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return {cards:a,open:[],matched:[],moves:0};
 }
-function resetPet(){if(!confirm("要重置數值嗎？"))return;try{localStorage.removeItem(KEY)}catch{}s={...DEF};draw("數值已重置！");}
-draw();
+function initLights(){
+  const b = Array(9).fill(false);
+  const picks = [0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-0.5).slice(0,4);
+  picks.forEach(i => toggleLightBoard(b, i));
+  if(b.every(Boolean)) b[4]=false;
+  return {board:b, moves:0};
+}
+function toggleLightBoard(b, i){
+  const r=Math.floor(i/3), c=i%3;
+  [[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([rr,cc])=>{
+    if(rr>=0&&rr<3&&cc>=0&&cc<3) b[rr*3+cc] = !b[rr*3+cc];
+  });
+}
+function initKlot(){
+  const b = [...SOLVED_KLOT];
+  let empty = 15, prev = -1;
+  for(let step=0;step<60;step++){
+    const r=Math.floor(empty/4), c=empty%4;
+    const dirs = [[r-1,c],[r+1,c],[r,c-1],[r,c+1]]
+      .filter(([rr,cc])=>rr>=0&&rr<4&&cc>=0&&cc<4)
+      .map(([rr,cc])=>rr*4+cc)
+      .filter(idx=>idx!==prev);
+    const pick = dirs[Math.floor(Math.random()*dirs.length)];
+    [b[empty],b[pick]]=[b[pick],b[empty]];
+    prev = empty; empty = pick;
+  }
+  return {board:b, moves:0, done:false};
+}
+const DEF = () => ({
+  w:80, e:85, h:90, exp:0, stage:1,
+  cleared:[false,false,false,false],
+  mem:initMem(), lights:initLights(),
+  rpsYou:0, rpsBot:0, rpsNote:"先贏 3 局通關",
+  klot:initKlot(),
+  savedAt:nowStr()
+});
+const clamp = n => Math.max(0, Math.min(100, Math.round(Number(n)||0)));
+let state = loadAuto();
+let lockMem = false;
+
+function norm(d){
+  const b = DEF();
+  return {
+    w:clamp(d?.w??b.w), e:clamp(d?.e??b.e), h:clamp(d?.h??b.h),
+    exp:Math.max(0,Number(d?.exp)||0),
+    stage:[1,2,3,4].includes(Number(d?.stage))?Number(d.stage):1,
+    cleared:Array.isArray(d?.cleared)?[0,1,2,3].map(i=>!!d.cleared[i]):[false,false,false,false],
+    mem:Array.isArray(d?.mem?.cards)&&d.mem.cards.length===6?d.mem:initMem(),
+    lights:Array.isArray(d?.lights?.board)&&d.lights.board.length===9?d.lights:initLights(),
+    rpsYou:Number(d?.rpsYou)||0, rpsBot:Number(d?.rpsBot)||0, rpsNote:d?.rpsNote||"先贏 3 局通關",
+    klot:Array.isArray(d?.klot?.board)&&d.klot.board.length===16?d.klot:initKlot(),
+    savedAt:d?.savedAt||nowStr()
+  };
+}
+function loadAuto(){ try{return norm(JSON.parse(localStorage.getItem(AUTO_KEY)));}catch{return DEF();} }
+function loadSlots(){
+  try{const a=JSON.parse(localStorage.getItem(SLOT_KEY));return Array.isArray(a)?[0,1,2].map(i=>a[i]?norm(a[i]):null):[null,null,null];}
+  catch{return [null,null,null];}
+}
+function saveSlots(a){ try{localStorage.setItem(SLOT_KEY,JSON.stringify(a));}catch{} }
+function levelOf(exp){ return Math.floor(exp/30)+1; }
+function persist(text){
+  state.savedAt = nowStr();
+  try{localStorage.setItem(AUTO_KEY,JSON.stringify(state));}catch{}
+  if(text) msg.textContent = text;
+  render();
+}
+function act(t){
+  if(t==="w"){state.w=clamp(state.w+10);state.exp+=3;persist("滋滋～水霧剛剛好！");}
+  else if(t==="p"){state.h=clamp(state.h+10);state.exp+=3;persist("哩喔，摸角葉會癢癢～");}
+  else if(t==="s"){state.e=clamp(state.e+12);state.w=clamp(state.w-5);state.exp+=3;persist("散射光暖洋洋的！");}
+  else if(t==="r"){state.e=clamp(state.e+10);state.h=clamp(state.h+5);state.exp+=3;persist("呼～先瞇一下。");}
+  else{persist(LINES[Math.floor(Math.random()*LINES.length)]);}
+}
+function winStage(n,label){
+  const first=!state.cleared[n-1];
+  state.cleared[n-1]=true;
+  state.exp+=first?35:10;
+  persist(first?`${label}首次通關！+35 EXP`:`${label}再次通關！+10 EXP`);
+}
+function setStage(n){ state.stage=n; persist(`切換到第 ${n} 關。`); }
+function restartStage(){
+  if(state.stage===1){state.mem=initMem();lockMem=false;persist("已重開御劍翻牌。");}
+  else if(state.stage===2){state.lights=initLights();persist("已重開八卦翻燈。");}
+  else if(state.stage===3){state.rpsYou=0;state.rpsBot=0;state.rpsNote="先贏 3 局通關";persist("已重開蜀山猜拳。");}
+  else{state.klot=initKlot();persist("已重開華容道。");}
+}
+function flipCard(i){
+  if(lockMem||state.mem.open.includes(i)||state.mem.matched.includes(i))return;
+  state.mem.open.push(i);
+  if(state.mem.open.length===2){
+    state.mem.moves++;
+    const [a,b]=state.mem.open;
+    if(state.mem.cards[a]===state.mem.cards[b]){
+      state.mem.matched.push(a,b);state.mem.open=[];
+      if(state.mem.matched.length===6){winStage(1,"御劍翻牌");return;}
+    }else{
+      lockMem=true;render();
+      setTimeout(()=>{state.mem.open=[];lockMem=false;persist(`翻錯了（已翻 ${state.mem.moves} 次）`);},550);
+      return;
+    }
+  }
+  persist();
+}
+function pressLight(i){
+  toggleLightBoard(state.lights.board,i);
+  state.lights.moves++;
+  if(state.lights.board.every(Boolean)){winStage(2,"八卦翻燈");return;}
+  persist(`已翻 ${state.lights.moves} 步，全部亮起即通關。`);
+}
+function playRPS(you){
+  if(state.rpsYou>=3||state.rpsBot>=3)return;
+  const names=["剪刀","石頭","布"], bot=Math.floor(Math.random()*3);
+  if(you===bot)state.rpsNote=`平手（都出${names[you]}）`;
+  else if((you===0&&bot===2)||(you===1&&bot===0)||(you===2&&bot===1)){state.rpsYou++;state.rpsNote=`你贏（${names[you]}勝${names[bot]}）`;}
+  else{state.rpsBot++;state.rpsNote=`寶寶贏（${names[bot]}勝${names[you]}）`;}
+  if(state.rpsYou>=3){winStage(3,"蜀山猜拳");return;}
+  if(state.rpsBot>=3){persist("寶寶先拿 3 勝！按「重開本關」再戰。");return;}
+  persist(state.rpsNote);
+}
+function slideKlot(i){
+  if(state.klot.done)return;
+  const empty=state.klot.board.indexOf(0);
+  const r1=Math.floor(i/4),c1=i%4,r2=Math.floor(empty/4),c2=empty%4;
+  if(Math.abs(r1-r2)+Math.abs(c1-c2)!==1)return;
+  [state.klot.board[empty],state.klot.board[i]]=[state.klot.board[i],state.klot.board[empty]];
+  state.klot.moves++;
+  if(SOLVED_KLOT.every((v,idx)=>state.klot.board[idx]===v)){state.klot.done=true;winStage(4,"華容道");return;}
+  persist(`已移動 ${state.klot.moves} 步。`);
+}
+function saveSlot(i){const s=loadSlots();s[i]=norm(state);saveSlots(s);renderSlots();msg.textContent=`已寫入存檔 ${i+1}。`;}
+function loadSlot(i){const s=loadSlots();if(!s[i])return;state=norm(s[i]);persist(`已讀取存檔 ${i+1}。`);}
+function delSlot(i){if(!confirm(`確定刪除存檔 ${i+1} 嗎？`))return;const s=loadSlots();s[i]=null;saveSlots(s);renderSlots();msg.textContent=`已清空存檔 ${i+1}。`;}
+function resetPet(){if(!confirm("要重置目前進度嗎？（存檔匣不會被刪）"))return;state=DEF();persist("目前進度已重置。");}
+function exportSaves(){const blob=new Blob([JSON.stringify({auto:state,slots:loadSlots()},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pantone6-pet-saves.json";a.click();}
+function importSaves(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.auto)state=norm(d.auto);if(Array.isArray(d.slots))saveSlots(d.slots);persist("已匯入存檔備份。");}catch{msg.textContent="JSON 格式無效。";}};r.readAsText(f);}
+function renderGame(){
+  [1,2,3,4].forEach(n=>document.getElementById("tab"+n).classList.toggle("active",state.stage===n));
+  if(state.stage===1){
+    gameArea.innerHTML=`<div style="font-size:12px;margin-bottom:6px">翻牌：${state.mem.moves} 次（配對 ${state.mem.matched.length/2}/3）</div>
+      <div class="mem-grid">${state.mem.cards.map((c,i)=>{const show=state.mem.open.includes(i)||state.mem.matched.includes(i);return `<button type="button" onclick="flipCard(${i})">${show?c:"？"}</button>`;}).join("")}</div>`;
+  }else if(state.stage===2){
+    const onCnt=state.lights.board.filter(Boolean).length;
+    gameArea.innerHTML=`<div style="font-size:12px;margin-bottom:6px">點選會連帶翻轉上下左右，全亮通關（已亮 ${onCnt}/9，步數 ${state.lights.moves}）</div>
+      <div class="light-grid">${state.lights.board.map((on,i)=>`<button type="button" class="${on?"on":""}" onclick="pressLight(${i})">${on?"✦":"・"}</button>`).join("")}</div>`;
+  }else if(state.stage===3){
+    gameArea.innerHTML=`<div style="font-size:12px;margin-bottom:6px">比數：你 ${state.rpsYou} ： ${state.rpsBot} 寶寶（${state.rpsNote}）</div>
+      <div class="rps-row"><button type="button" onclick="playRPS(0)">✌️ 剪刀</button><button type="button" onclick="playRPS(1)">✊ 石頭</button><button type="button" onclick="playRPS(2)">🖐️ 布</button></div>`;
+  }else{
+    gameArea.innerHTML=`<div style="font-size:12px;margin-bottom:6px">1～15 依序排好通關（步數 ${state.klot.moves}）</div>
+      <div class="klot-grid">${state.klot.board.map((n,i)=>n?`<button type="button" onclick="slideKlot(${i})">${n}</button>`:`<button type="button" class="empty" disabled>0</button>`).join("")}</div>`;
+  }
+}
+function renderSlots(){
+  const s=loadSlots();
+  slotsEl.innerHTML=s.map((d,i)=>d
+    ? `<div class="slot"><div class="slot-top"><span>存檔 ${i+1}・Lv.${levelOf(d.exp)}・過關 ${d.cleared.filter(Boolean).length}/4</span><span>${d.savedAt}</span></div>
+       <div style="margin-bottom:4px">EXP ${d.exp}｜水${d.w}% 活${d.e}% 心${d.h}%</div>
+       <div class="slot-btns"><button type="button" onclick="saveSlot(${i})">覆蓋存檔</button><button type="button" onclick="loadSlot(${i})">讀取</button><button type="button" onclick="delSlot(${i})">刪除</button></div></div>`
+    : `<div class="slot"><div class="slot-top"><span>存檔 ${i+1}</span><span>空槽位</span></div>
+       <div class="slot-btns"><button type="button" onclick="saveSlot(${i})">存入此格</button></div></div>`
+  ).join("");
+}
+function render(){
+  w.textContent=state.w;e.textContent=state.e;h.textContent=state.h;
+  const done=state.cleared.filter(Boolean).length;
+  badge.textContent=`Lv.${levelOf(state.exp)}・過關 ${done}/4`;
+  renderGame();renderSlots();
+}
+const gameArea=document.getElementById("gameArea");
+const slotsEl=document.getElementById("slots");
+render();
 </script>
 </body>
 </html>
