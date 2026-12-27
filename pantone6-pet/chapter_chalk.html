@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>開啟時空的大門・鹿角蕨寶寶</title>
+  <style>
+    body{margin:0;padding:12px;background:#efece3;color:#1b241f;font-family:"Noto Sans TC",sans-serif;}
+    .card{max-width:480px;margin:0 auto;background:#fbfaf5;border:2.5px solid #243828;border-radius:14px;padding:16px;}
+    .top{display:flex;justify-content:space-between;font-size:13px;color:#525f57;margin-bottom:6px;}
+    .bar{width:100%;height:8px;background:#e5efe3;border-radius:99px;overflow:hidden;margin-bottom:10px;}
+    .bar-fill{height:100%;width:0%;background:#243828;}
+    .items{font-size:13px;color:#243828;font-weight:700;margin-bottom:8px;}
+    h2{margin:0 0 8px;font-size:18px;}
+    p{margin:0 0 14px;line-height:1.65;font-size:15px;}
+    .choices{display:flex;flex-direction:column;gap:8px;}
+    button{padding:10px 12px;border:1.5px solid #243828;border-radius:9px;background:#fff;text-align:left;font-size:14px;cursor:pointer;}
+    button.primary{background:#d3e5d0;font-weight:700;text-align:center;}
+    button:disabled{background:#eee;color:#888;cursor:not-allowed;}
+    .nav{margin-top:12px;text-align:center;font-size:13px;}
+    a{color:#243828;text-decoration:none;font-weight:700;}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="top"><span id="ch-title">開啟時空的大門</span><span id="pct">0%</span></div>
+  <div class="bar"><div class="bar-fill" id="bar"></div></div>
+  <div class="items" id="items"></div>
+  <h2 id="title"></h2>
+  <p id="text"></p>
+  <div class="choices" id="choices"></div>
+  <div class="nav"><a href="index.html">← 回到主畫面</a></div>
+</div>
+
+<script>
+const PACK = {
+  title: "開啟時空的大門",
+  progressNodes: ["start", "node_door", "node_encounter", "node_choice", "ending"],
+  hiddenItems: {
+    item_magic_chalk: "會發光的神奇粉筆",
+    item_bookmark_note: "寫著電話號碼的書籤"
+  },
+  nodes: {
+    start: {
+      title: "窗台邊的粉筆屑",
+      text: "午後陽光斜照進窗台，鹿角蕨寶寶伸展營養葉時，不小心掃落了一截半透明的粉筆。粉筆在地板上滾了一圈，竟自己停成一個箭頭的形狀，指向空白的牆面。",
+      choices: [
+        { label: "撿起來收好（獲得隱藏道具）", next: "node_door", grantItem: "item_magic_chalk" },
+        { label: "用葉尖隨便踢開，先打個盹", next: "ending_sleep_missed" }
+      ]
+    },
+    node_door: {
+      title: "畫在牆上的時空門",
+      text: "牆面上浮現淡淡的粉筆灰光暈，彷彿只要畫出一個門框，就能推開另一個世界。鹿角蕨寶寶決定動手畫一扇門——",
+      choices: [
+        { label: "仔細畫一扇圓拱形的大門", next: "node_encounter", requiresItem: "item_magic_chalk" },
+        { label: "歪七扭八塗一個任意門", next: "node_encounter" }
+      ]
+    },
+    node_encounter: {
+      title: "門後的那個男生",
+      text: "門「喀噠」一聲自己打開，對面不是異世界，而是一間微光灑落的舊書店陽台。一個戴眼鏡、抱著一疊舊漫畫的男生嚇了一跳，手裡的書差點灑滿地。",
+      choices: [
+        { label: "主動遞出粉筆，幫忙撿起書", next: "node_choice", grantItem: "item_bookmark_note" },
+        { label: "裝作沒事，默默把門關小一點偷看", next: "node_choice" }
+      ]
+    },
+    node_choice: {
+      title: "交還粉筆還是留作紀念",
+      text: "男生盯著會發光的粉筆，忍不住笑了：「這好像是我十年前弄丟的粉筆……沒想到真的能打開另一個房間。」牆上的門開始閃爍，只剩最後一次選擇的機會。",
+      choices: [
+        { label: "邀請他週末再來喝杯茶（需書籤）", next: "ending_sweet_romance", requiresItem: "item_bookmark_note" },
+        { label: "把粉筆還給他，約定下次用門傳紙條", next: "ending_penpal_love" },
+        { label: "趁門還沒關，抓緊粉筆跳回自己的窗台", next: "ending_normal_day" }
+      ]
+    }
+  },
+  endings: {
+    ending_sweet_romance: { title: "結局一：跨時空的週末約會（真結局）", text: "從那天起，每逢週六下午，牆上的圓拱門就會準時亮起。男生帶著手沖咖啡和溫熱司康，鹿角蕨寶寶負責搖曳著空氣鳳梨頭飾當電燈泡——這場日常超展開的戀愛，就這樣悄悄在兩個陽台之間發了芽。" },
+    ending_penpal_love: { title: "結局二：門縫裡的情書（隱藏戀愛）", text: "雖然時空門縮小成只夠塞進一張明信片的縫隙，但每天晚上牆邊都會多出一張畫著小蕨類的便條。兩人隔著牆聊完一整本小說，愛情比粉筆的光還亮。" },
+    ending_normal_day: { title: "結局三：回歸平靜的窗台日常", text: "門「啪」地消失，只留下一小撮藍色粉筆灰。鹿角蕨寶寶伸個懶腰，決定先把這個離奇的下午寫進旅行日記，明天再繼續尋找下一扇門。" },
+    ending_sleep_missed: { title: "結局四：睡過頭的奇遇（搞笑彩蛋）", text: "粉筆滾進沙發底下不見了，窗台恢復安靜。鹿角蕨寶寶做了一個夢，夢裡有個帥氣男生站在門後對牠招手——結果牠翻個身，睡得更香了。" }
+  }
+};
+
+let nodeId = "start", visited = new Set(["start"]), items = new Set();
+
+function render() {
+  const isEnd = !!PACK.endings[nodeId];
+  const cur = isEnd ? PACK.endings[nodeId] : PACK.nodes[nodeId];
+  const pct = isEnd ? 100 : Math.min(95, Math.round((visited.size / PACK.progressNodes.length) * 100));
+  document.getElementById("pct").textContent = pct + "%";
+  document.getElementById("bar").style.width = pct + "%";
+  document.getElementById("items").textContent = items.size
+    ? "持有道具：" + Array.from(items).map(id => "✨ " + (PACK.hiddenItems[id] || id)).join("、") : "";
+  document.getElementById("title").textContent = cur.title;
+  document.getElementById("text").textContent = cur.text;
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  if (isEnd) {
+    const b = document.createElement("button");
+    b.className = "primary"; b.textContent = "↺ 重新體驗本章節";
+    b.onclick = () => { nodeId = "start"; visited = new Set(["start"]); items = new Set(); render(); };
+    box.appendChild(b); return;
+  }
+  cur.choices.forEach(c => {
+    const locked = c.requiresItem && !items.has(c.requiresItem);
+    const b = document.createElement("button");
+    b.disabled = locked;
+    b.textContent = locked ? `🔒 ${c.label}（尚未取得道具）` : c.label;
+    if (!locked) b.onclick = () => { if (c.grantItem) items.add(c.grantItem); nodeId = c.next; visited.add(nodeId); render(); };
+    box.appendChild(b);
+  });
+}
+render();
+</script>
+</body>
+</html>
