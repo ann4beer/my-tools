@@ -284,7 +284,10 @@
     </div>
   </section>
 </div>
-<a href="chapter_chalk.html">🚪 開啟時空的大門</a><a href="skin.html">🌿 造型控制台</a>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+  <a href="chapter_chalk.html" class="mini" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;">🚪 開啟時空的大門</a>
+  <a href="skin.html" class="mini" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;">🌿 造型控制台</a>
+</div>
 <script src="skin-config.js"></script>
 <script>
 const AUTO_KEY = "mytools:pantone6-pet:auto:v7";
@@ -597,6 +600,16 @@ const endingList=document.getElementById("endingList");
 const careToast=document.getElementById("careToast");
 const saveStamp=document.getElementById("saveStamp");
 render();
+(function syncPetSkin() {
+  if (!window.Pantone6Skin) return;
+  const imgs = document.querySelectorAll("img");
+  imgs.forEach((img) => {
+    const src = img.getAttribute("src") || "";
+    if (src.includes("pet-idle") || src.includes("pet-") || img.closest(".header, .pet-box, .avatar, #gameArea")) {
+      window.Pantone6Skin.applyToImg(img, { stage: (typeof state !== "undefined" && state.stage) || null });
+    }
+  });
+})();
 </script>
 </body>
 </html>
